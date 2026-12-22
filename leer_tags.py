@@ -54,7 +54,11 @@ def main():
             continue
         posiciones.append({'nombre': nombre, 'lat': loc['latitude'], 'lon': loc['longitude'],
                            'precision': loc.get('accuracy'), 'hora': int(loc['time'])})
-        print(f'{nombre}: ubicación leída')
+        # Diagnóstico sin coordenadas: hora del reporte (Colombia), de quién vino y precisión
+        import datetime
+        h = datetime.datetime.utcfromtimestamp(int(loc['time'])) - datetime.timedelta(hours=5)
+        origen = 'celular propio' if loc.get('is_own_report') else 'red de Google (otros celulares)'
+        print(f"{nombre}: ubicación leída · reporte de las {h:%d/%m %I:%M %p} · {origen} · ±{round(loc.get('accuracy') or 0)} m")
     for f in sorted(faltan):
         print(f'«{f}» no aparece en Find Hub con ese nombre: revise que se llame igual en el aplicativo')
     if posiciones:
