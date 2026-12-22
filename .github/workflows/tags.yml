@@ -43,6 +43,9 @@ jobs:
         run: |
           git clone -q https://github.com/traccar/google-find-hub-sync.git gfhs
           git -C gfhs checkout -q 438bddc59938daf0abfaf7214e81ec1483b57116
+          # Correcciones: cabeceras que Google exige ahora y reintento sin caerse
+          cp parches/fcmregister.py gfhs/Auth/firebase_messaging/fcmregister.py
+          cp parches/fcm_receiver.py gfhs/Auth/fcm_receiver.py
 
       - uses: actions/setup-python@v5
         if: steps.ver.outputs.hay == 'true'
