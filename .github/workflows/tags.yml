@@ -47,6 +47,7 @@ jobs:
           cp parches/fcmregister.py gfhs/Auth/firebase_messaging/fcmregister.py
           cp parches/fcm_receiver.py gfhs/Auth/fcm_receiver.py
           cp parches/fcmpushclient.py gfhs/Auth/firebase_messaging/fcmpushclient.py
+          cp parches/location_request.py gfhs/NovaApi/ExecuteAction/LocateTracker/location_request.py
 
       - uses: actions/setup-python@v5
         if: steps.ver.outputs.hay == 'true'
