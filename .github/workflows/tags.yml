@@ -27,7 +27,7 @@ jobs:
           TAGS_TOKEN: ${{ secrets.TAGS_TOKEN }}
         run: |
           if [ -z "$TAGS_TOKEN" ]; then echo "Falta el secreto TAGS_TOKEN"; echo "hay=false" >> "$GITHUB_OUTPUT"; exit 0; fi
-          code=$(curl -sS -m 30 -o r.json -w '%{http_code}' -H "X-Tags-Token: $TAGS_TOKEN" "$BASE/ubicacion-gps.php?a=pendientes" || echo 000)
+          code=$(curl -sS -m 30 -o r.json -w '%{http_code}' -H "X-Tags-Token: $TAGS_TOKEN" "$BASE/ubicacion-gps.php?a=pendientes&ver=1" || echo 000)
           echo "Respuesta del aplicativo: $code"
           if [ "$code" = 200 ] && jq -e '.ok == true and (.tags | length) > 0' r.json >/dev/null 2>&1; then
             echo "Localizadores de viaje: $(jq '.tags | length' r.json)"; echo "hay=true" >> "$GITHUB_OUTPUT"
